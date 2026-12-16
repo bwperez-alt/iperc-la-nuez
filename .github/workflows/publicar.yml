@@ -1,0 +1,52 @@
+name: Publicar IPERC por sede
+
+# Se ejecuta cuando se sube un Excel nuevo a data/, cuando cambia la configuración
+# de sedes o las plantillas, o a mano desde la pestaña Actions ("Run workflow").
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "config/**"
+      - "templates/**"
+      - "scripts/**"
+      - "assets/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Regenerar páginas y PDF desde el Excel
+        run: python scripts/build.py data/R-SSOMA-P1-F1_Matriz_IPERC_Grupo_La_Nuez.xlsx
+      - name: Mostrar avisos de validación
+        run: cat docs/reporte_build.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

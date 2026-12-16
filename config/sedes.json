@@ -1,0 +1,81 @@
+{
+  "_nota": "Configuración de sedes. 'razones' = razón social (nombre de la hoja del Excel) y trabajadores en la sede. 'areas_excluidas' = prefijos de ÁREA del IPERC que NO existen en la sede (vacío = todas las áreas). Si cambia el personal o los procesos de una sede, edite este archivo y vuelva a ejecutar build.py.",
+  "base_url": "https://bwperez-alt.github.io/iperc-la-nuez/",
+  "sedes": [
+    {
+      "slug": "norte", "nombre": "Norte", "direccion": "Av. San Luis 2441, San Borja",
+      "razones": [
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 56},
+        {"hoja": "IPERC - Ind Panadera", "trabajadores": 69},
+        {"hoja": "IPERC - Panificadora", "trabajadores": 6},
+        {"hoja": "IPERC - Almendra Cafe 2", "trabajadores": 4}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "san-pedrito", "nombre": "San Pedrito", "direccion": "Av. Jorge Chávez 1106, Santiago de Surco",
+      "razones": [
+        {"hoja": "IPERC - Panaderia La Nuez", "trabajadores": 30},
+        {"hoja": "IPERC - Ind Panadera", "trabajadores": 19},
+        {"hoja": "IPERC - Almendra Cafe 2", "trabajadores": 5},
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 3},
+        {"hoja": "IPERC - Panificadora", "trabajadores": 1}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "chacarilla", "nombre": "Chacarilla", "direccion": "Jr. Manuel Herrera Pomareda 388, Santiago de Surco",
+      "razones": [
+        {"hoja": "IPERC - Almendra Cafe 2", "trabajadores": 17},
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 4},
+        {"hoja": "IPERC - Ind Panadera", "trabajadores": 1},
+        {"hoja": "IPERC - Panificadora", "trabajadores": 1}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "benavides", "nombre": "Benavides", "direccion": "Av. Alfredo Benavides 4121, Santiago de Surco (por confirmar)",
+      "razones": [
+        {"hoja": "IPERC - Panificadora", "trabajadores": 17},
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 5},
+        {"hoja": "IPERC - Ind Panadera", "trabajadores": 1}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "caminos", "nombre": "Caminos", "direccion": "Av. Caminos del Inca 2897, Santiago de Surco (por confirmar)",
+      "razones": [
+        {"hoja": "IPERC - Panificadora", "trabajadores": 12},
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 4}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "sur", "nombre": "Sur", "direccion": "Av. San Luis 2671, San Borja",
+      "razones": [
+        {"hoja": "IPERC - Panificadora", "trabajadores": 10},
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 5}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "marsano", "nombre": "Marsano", "direccion": "Av. Tomás Marsano 2670 (distrito por confirmar)",
+      "razones": [
+        {"hoja": "IPERC - Inv Luvan", "trabajadores": 5},
+        {"hoja": "IPERC - Panif Industrial", "trabajadores": 1},
+        {"hoja": "IPERC - Panificadora", "trabajadores": 1},
+        {"hoja": "IPERC - Almendra Cafe 2", "trabajadores": 1}
+      ],
+      "areas_excluidas": [], "estado_areas": "por confirmar"
+    },
+    {
+      "slug": "velasco", "nombre": "Velasco", "direccion": "Dirección por confirmar",
+      "razones": [
+        {"hoja": "IPERC - Panificadora", "trabajadores": 1},
+        {"hoja": "IPERC - Almendra Cafe 2", "trabajadores": 1}
+      ],
+      "areas_excluidas": ["PRODUCCIÓN", "ENVASADO Y EMPAQUE"],
+      "estado_areas": "propuesta: solo atención, sin cocina ni hornos (por confirmar)"
+    }
+  ]
+}

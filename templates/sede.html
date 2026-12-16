@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4a2418">
+<title>IPERC – Sede __SEDE__ · Grupo La Nuez</title>
+<link rel="icon" href="../assets/logo-la-nuez.png">
+<style>
+:root{
+  --marron:#4a2418; --marron-2:#6b3a28; --crema:#faf6f0; --papel:#fff; --tinta:#1f1a17; --gris:#6d635c;
+  --linea:#e8dfd4; --suave:#f3ede5;
+  --triv:#00B050; --tole:#92D050; --mode:#FFFF00; --impo:#FFC000; --into:#FF0000;
+  --fen:#0b6e8a; --fen-2:#e6f4f8;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--marron-2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+
+/* Encabezado */
+header.top{background:var(--marron);color:#fff;padding:14px 0 16px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand img{width:52px;height:52px;border-radius:50%;background:#fff;flex:none}
+.brand .g{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.brand h1{margin:0;font-size:22px;line-height:1.15}
+.dir{margin:8px 0 10px;font-size:14px;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.meta .ctrl{background:#fff;color:var(--marron);font-weight:700;border-color:#fff}
+.doc-t{font-size:13px;margin-top:10px;opacity:.85}
+
+/* Pestañas por razón social */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--crema);border-bottom:1px solid var(--linea)}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;max-width:980px;margin:0 auto}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);border-radius:12px;padding:7px 12px;text-align:left;cursor:pointer;font:inherit}
+.tab b{display:block;font-size:14px}
+.tab small{color:var(--gris);font-size:12px}
+.tab[aria-selected=true]{background:var(--marron);border-color:var(--marron);color:#fff}
+.tab[aria-selected=true] small{color:#f0dccf}
+
+section.panel{padding:14px 0 6px}
+.ruc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.ruc-head h2{margin:0;font-size:18px}
+.ruc-head .sub{color:var(--gris);font-size:13px}
+
+/* Resumen */
+.resumen{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
+.kpi{border-radius:10px;padding:7px 4px;text-align:center;border:1px solid rgba(0,0,0,.08)}
+.kpi b{display:block;font-size:20px;line-height:1.1}
+.kpi span{font-size:10.5px;text-transform:uppercase;letter-spacing:.03em}
+.resumen-nota{font-size:12px;color:var(--gris);margin:2px 0 0}
+
+/* Herramientas */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
+.tools .q{grid-column:1/-1;position:relative}
+.tools input,.tools select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #d6cabd;border-radius:10px;background:#fff;color:var(--tinta)}
+.tools .q input{padding-left:36px}
+.tools .q svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
+.count{font-size:13px;color:var(--gris);margin:4px 0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.count button{border:0;background:none;color:var(--marron-2);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+
+/* Bloque FEN */
+.fen{background:var(--fen-2);border:2px solid var(--fen);border-radius:var(--r);padding:12px 7px;margin:8px 0 18px}
+.fen-h{padding:0 5px}
+.fen-h{display:flex;gap:10px;align-items:flex-start}
+.fen-h .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--fen);color:#fff;display:grid;place-items:center}
+.fen h3{margin:0;font-size:17px;color:#064c60}
+.fen p{margin:4px 0 0;font-size:13px;color:#24505c}
+.fen .cards{margin-top:10px}
+
+/* Grupos y tarjetas */
+.area-h{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--marron-2);margin:18px 2px 8px;font-weight:700;display:flex;justify-content:space-between}
+.area-h span{color:var(--gris);font-weight:500}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);margin:0 0 10px;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:12px 12px 10px;display:block}
+.card summary::-webkit-details-marker{display:none}
+.c-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--gris)}
+.c-top .cod{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--suave);padding:1px 6px;border-radius:6px;color:var(--tinta);flex:none}
+.peligro{font-weight:700;font-size:15.5px;margin:6px 0 2px}
+.riesgo{font-size:13.5px;color:#3c342f}
+.niveles{display:flex;align-items:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+.nv{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:4px 6px;font-size:10.5px;font-weight:700;border:1px solid rgba(0,0,0,.12);white-space:nowrap}
+.nv i{font-style:normal;font-weight:500;font-size:10.5px;opacity:.85}
+.nv b{font-size:12.5px}
+.arrow{color:var(--gris);font-size:14px}
+.mas{display:block;text-align:right;font-size:12.5px;color:var(--marron-2);margin-top:8px}
+.card[open] .mas .a{display:none}.card:not([open]) .mas .b{display:none}
+.hall{margin-top:8px;font-size:12.5px;background:#fff4f0;border-left:3px solid #c2410c;padding:5px 8px;border-radius:0 6px 6px 0;color:#7c2d12}
+.det{border-top:1px solid var(--linea);padding:10px 12px 12px;font-size:13.5px}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0 0 10px}
+.det dt{color:var(--gris)}
+.det dd{margin:0}
+.det h4{margin:12px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--marron-2)}
+.jer{list-style:none;margin:0;padding:0}
+.jer li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--linea)}
+.jer li:first-child{border-top:0}
+.jer .n{width:22px;height:22px;border-radius:6px;background:var(--marron);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.jer .k{display:block;font-size:11.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+.jer .t{white-space:pre-line}
+.ex{margin:0;padding-left:18px;white-space:pre-line}
+.calc{font-size:12px;color:var(--gris);margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.vacio{background:#fff;border:1px dashed #cdbfb0;border-radius:var(--r);padding:16px;text-align:center;color:var(--gris)}
+
+/* Leyenda y descargas */
+.box{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:14px;margin:14px 0}
+.box h2{font-size:16px;margin:0 0 10px}
+.ley{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.ley div{display:flex;align-items:center;gap:8px;font-size:13px}
+.ley b{display:inline-block;min-width:92px;text-align:center;border-radius:6px;padding:3px 6px;font-size:12px;border:1px solid rgba(0,0,0,.12)}
+.box p,.box li{font-size:13.5px}
+.box ul{padding-left:18px;margin:6px 0}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dl a{display:flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;background:var(--marron);color:#fff;padding:12px;border-radius:10px;font-weight:600;font-size:14px}
+.dl a.sec{background:#fff;color:var(--marron);border:1px solid var(--marron)}
+footer{font-size:12px;color:var(--gris);padding:8px 0 28px;text-align:center}
+footer a{color:var(--gris)}
+
+.g-TRIVIAL{background:var(--triv);color:#fff}
+.g-TOLERABLE{background:var(--tole);color:#1f2d0d}
+.g-MODERADO{background:var(--mode);color:#3a3300}
+.g-IMPORTANTE{background:var(--impo);color:#3d2600}
+.g-INTOLERABLE{background:var(--into);color:#fff}
+
+@media (min-width:720px){
+  .tools{grid-template-columns:2fr 1fr 1fr}.tools .q{grid-column:auto}
+  .brand h1{font-size:26px}
+  .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
+}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;font-size:10px}
+  nav.tabs,.tools,.count,.dl,.mas,.no-print{display:none!important}
+  header.top{background:#fff;color:#000;border-bottom:2px solid var(--marron);padding:0 0 6px}
+  .meta span{border-color:#999;background:#fff;color:#000}
+  .brand img{border:1px solid #ccc}
+  section.panel{display:block!important;break-before:page}
+  section.panel:first-of-type{break-before:auto}
+  .card{break-inside:avoid;border-radius:6px;margin-bottom:4px}
+  .card summary{padding:6px 8px}
+  .det{padding:4px 8px 6px;font-size:9.5px}
+  .peligro{font-size:11px}
+  .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+  .fen{break-inside:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fen{border-width:1px;padding:6px;border-radius:6px}
+  .fen p{font-size:9px}
+  .resumen{grid-template-columns:repeat(5,70px);margin:4px 0}
+  .kpi{padding:2px}.kpi b{font-size:13px}
+}
+table.pt{width:100%;border-collapse:collapse;font-size:7.6px;line-height:1.25;background:#fff}
+.pt th{background:var(--marron);color:#fff;font-weight:600;text-align:left;padding:3px}
+.pt td{border:1px solid #cfc4b8;padding:3px;vertical-align:top}
+.pt thead{display:table-header-group}.pt tr{break-inside:avoid}
+.pt td:nth-child(1){width:11%}.pt td:nth-child(2){width:15%}.pt td:nth-child(3){width:19%}.pt td:nth-child(4){width:12%}
+.pt td:nth-child(6){width:31%}.pt .lv{width:6%;text-align:center;font-weight:700}
+.pt i{font-style:normal;color:#6d635c}.pt .ph{color:#9a3412;margin-top:2px}
+.pt-h{font-size:12px;margin:8px 0 4px;color:var(--marron)}
+body.print .resumen-nota{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="../assets/logo-la-nuez.png" alt="Logo de La Nuez">
+      <div><div class="g">Grupo La Nuez · IPERC</div><h1>Sede __SEDE__</h1></div>
+    </div>
+    <div class="dir">📍 __DIRECCION__</div>
+    <div class="meta">
+      <span>Código __CODIGO__</span><span>Versión __VERSION__</span><span>Fecha __FECHA__</span><span class="ctrl">Documento controlado</span>
+    </div>
+    <div class="doc-t">Matriz de Identificación de Peligros, Evaluación de Riesgos y Controles (Ley N.° 29783, D.S. N.° 005-2012-TR, R.M. N.° 050-2013-TR)</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Razones sociales con personal en la sede"><div class="row" id="tabs" role="tablist"></div></nav>
+
+<main class="wrap">
+  <div id="panels"></div>
+
+  <div class="box" id="leyenda">
+    <h2>Cómo leer esta matriz</h2>
+    <div class="ley">
+      <div><b class="g-TRIVIAL">TRIVIAL</b> 1 a 4</div>
+      <div><b class="g-TOLERABLE">TOLERABLE</b> 5 a 8</div>
+      <div><b class="g-MODERADO">MODERADO</b> 9 a 16</div>
+      <div><b class="g-IMPORTANTE">IMPORTANTE</b> 17 a 24</div>
+      <div><b class="g-INTOLERABLE">INTOLERABLE</b> 25 a 36</div>
+    </div>
+    <p><b>Nivel de riesgo = Probabilidad × Severidad</b>, donde Probabilidad = IE + IP + IC + IF (personas expuestas, procedimientos existentes, capacitación y frecuencia de exposición, de 1 a 3 cada uno) y Severidad de 1 a 3.</p>
+    <ul>
+      <li><b>Nivel inicial</b>: con los controles que existen hoy.</li>
+      <li><b>Nivel residual</b>: el esperado al aplicar los controles a implementar.</li>
+      <li>Los controles se ordenan por jerarquía: 1 eliminación · 2 sustitución · 3 ingeniería · 4 señalización y controles administrativos · 5 EPP.</li>
+      <li>La matriz se elabora por razón social (RUC); aquí se muestran solo las razones sociales con personal en esta sede__AREAS_NOTA__.</li>
+    </ul>
+    <p>Si ves un peligro que no figura aquí o un control que no se cumple, repórtalo a tu supervisor o al Comité / Supervisor de SST.</p>
+  </div>
+
+  <div class="box no-print">
+    <h2>Descargas</h2>
+    <div class="dl">
+      <a href="__PDF__" download>⬇ PDF de la sede</a>
+      <a class="sec" href="../descargas/__XLSX__" download>⬇ Excel completo</a>
+    </div>
+    <p style="margin:10px 0 0;font-size:12.5px;color:var(--gris)">Otras sedes: <a href="../">índice de sedes</a>.</p>
+  </div>
+</main>
+<footer class="wrap">
+  Documento controlado vigente: versión __VERSION__ del __FECHA__. Toda copia impresa o descargada es copia no controlada; verifica la versión escaneando el código QR.<br>
+  Generado desde la matriz R-SSOMA-P1-F1 el __GENERADO__ · Elaborado por GreenPulse SAC
+</footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const GR = ['TRIVIAL','TOLERABLE','MODERADO','IMPORTANTE','INTOLERABLE'];
+  const NUM = ['1','2','3','4','5'];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const params = new URLSearchParams(location.search);
+  const PRINT = params.has('print');
+  const tabs = document.getElementById('tabs'), panels = document.getElementById('panels');
+
+  function nv(label, n, g){
+    return `<span class="nv g-${g}"><i>${label}</i><b>${n}</b>${g}</span>`;
+  }
+  function jer(list){
+    if(!list.length) return '<p class="calc">Sin controles registrados.</p>';
+    const idx = {'Eliminación':1,'Sustitución':2,'Controles de ingeniería':3,'Señalización / controles administrativos':4,'EPP':5};
+    return '<ul class="jer">' + list.map(c => `<li><span class="n">${idx[c[0]]}</span><div><span class="k">${esc(c[0])}</span><span class="t">${esc(c[1])}</span></div></li>`).join('') + '</ul>';
+  }
+  function card(f){
+    const ii=f.ii, rr=f.rr;
+    return `<details class="card" data-a="${esc(f.a)}" data-g="${f.gi}" ${PRINT?'open':''}>
+      <summary>
+        <div class="c-top"><span>${esc(f.p)}</span><span class="cod">${esc(f.c)}</span></div>
+        <div class="peligro">${esc(f.pe)}</div>
+        <div class="riesgo">${esc(f.ev)} → ${esc(f.co)}</div>
+        ${f.h?`<div class="hall"><b>Hallazgo en esta sede:</b> ${esc(f.h)}</div>`:''}
+        <div class="niveles">${nv('Inicial',f.ni,f.gi)}<span class="arrow">→</span>${nv('Residual',f.nr,f.gr)}</div><span class="mas"><span class="a">Ver tarea y controles ▾</span><span class="b">Ocultar ▴</span></span>
+      </summary>
+      <div class="det">
+        <dl>
+          <dt>Área</dt><dd>${esc(f.a)}</dd>
+          <dt>Actividad</dt><dd>${esc(f.ac)}</dd>
+          <dt>Tarea</dt><dd>${esc(f.t)}</dd>
+          <dt>Tipo</dt><dd>${esc(f.ta)}${f.ge==='NA'?' · no se asigna a gestantes':''}</dd>
+          <dt>Riesgo</dt><dd>${esc(f.tr)}</dd>
+        </dl>
+        <h4>Controles existentes</h4>${f.ce.length?'<ul class="ex">'+f.ce.map(c=>`<li>${esc(c[1])}</li>`).join('')+'</ul>':'<p class="calc">Sin controles registrados.</p>'}
+        <h4>Controles a implementar (por jerarquía)</h4>${jer(f.ci)}
+        <div class="calc">Inicial: (${ii.join(' + ')}) × ${f.si} = ${f.ni} · Residual: (${rr.join(' + ')}) × ${f.sr} = ${f.nr} · Fila ${f.f} del Excel</div>
+      </div>
+    </details>`;
+  }
+  function grupos(filas){
+    const out=[]; let cur=null;
+    for(const f of filas){ if(!cur||cur.a!==f.a){cur={a:f.a,fs:[]};out.push(cur);} cur.fs.push(f); }
+    return out.map(g=>`<div class="grp" data-a="${esc(g.a)}"><div class="area-h">${esc(g.a)}<span>${g.fs.length}</span></div><div class="cards-grid">${g.fs.map(card).join('')}</div></div>`).join('');
+  }
+
+  if(PRINT){ document.body.classList.add('print'); }
+  function tabla(filas){
+    const cx=l=>l.map(c=>`<div>${l.length>1||c[0]?'<i>'+esc(c[0])+':</i> ':''}${esc(c[1])}</div>`).join('');
+    return `<table class="pt"><thead><tr><th>Área / puesto</th><th>Tarea</th><th>Peligro (código) / riesgo</th><th>Controles existentes</th><th>Inicial</th><th>Controles a implementar</th><th>Residual</th></tr></thead><tbody>`+
+      filas.map(f=>`<tr><td><b>${esc(f.a)}</b><br>${esc(f.p)}</td><td>${esc(f.t)}</td><td><b>${esc(f.pe)}</b> (${esc(f.c)})<br>${esc(f.ev)} → ${esc(f.co)}${f.h?`<div class="ph">Hallazgo en la sede: ${esc(f.h)}</div>`:''}</td><td>${f.ce.map(c=>`<div>${esc(c[1])}</div>`).join('')||'—'}</td><td class="g-${f.gi} lv">${f.ni}<br>${f.gi}</td><td>${cx(f.ci)||'—'}</td><td class="g-${f.gr} lv">${f.nr}<br>${f.gr}</td></tr>`).join('')+'</tbody></table>';
+  }
+  D.razones.forEach((R,i)=>{
+    const id='r'+i;
+    const b=document.createElement('button');
+    b.className='tab'; b.role='tab'; b.id='t-'+id; b.setAttribute('aria-controls',id); b.setAttribute('aria-selected',i===0);
+    b.innerHTML=`<b>${esc(R.corto)}</b><small>${R.trab} trabajador${R.trab===1?'':'es'} en la sede</small>`;
+    tabs.appendChild(b);
+
+    const gen=R.filas.filter(f=>!f.fen), fen=R.filas.filter(f=>f.fen);
+    const cnt=g=>R.filas.filter(f=>f.gi===g).length;
+    const areas=[...new Set(gen.map(f=>f.a))];
+    const intolFen=fen.filter(f=>f.gi==='INTOLERABLE').length;
+    const s=document.createElement('section');
+    s.className='panel'; s.id=id; s.setAttribute('role','tabpanel'); s.setAttribute('aria-labelledby','t-'+id);
+    if(i>0 && !PRINT) s.hidden=true;
+    s.innerHTML=`
+      <div class="ruc-head"><h2>${esc(R.razon)}</h2><span class="sub">RUC ${esc(R.ruc)} · ${R.trab} en la sede · ${R.filas.length} peligros</span></div>
+      <div class="resumen">${GR.map(g=>`<div class="kpi g-${g}"><b>${cnt(g)}</b><span>${g.slice(0,5)}.</span></div>`).join('')}</div>
+      <p class="resumen-nota">Peligros por nivel de riesgo inicial.</p>
+      <div class="tools">
+        <div class="q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="Buscar peligro, tarea, puesto o código" aria-label="Buscar"></div>
+        <select aria-label="Filtrar por área" class="fa"><option value="">Todas las áreas</option>${areas.map(a=>`<option>${esc(a)}</option>`).join('')}<option value="__FEN">Fenómeno El Niño</option></select>
+        <select aria-label="Filtrar por nivel inicial" class="fg"><option value="">Todos los niveles</option>${GR.slice().reverse().map(g=>`<option value="${g}">${g[0]+g.slice(1).toLowerCase()}</option>`).join('')}<option value="ALTO">Importante e intolerable</option></select>
+      </div>
+      <div class="count"><span class="n"></span><button type="button" class="clr" hidden>Quitar filtros</button></div>
+      ${fen.length?`<div class="fen" data-fen>
+        <div class="fen-h"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/></svg></div>
+          <div><h3>Fenómeno El Niño 2026–2027</h3><p>${fen.length} peligros incorporados el 16/12/2026${intolFen?` · <b>${intolFen} intolerables</b> en su nivel inicial`:''}. Protocolo de SST ante el FEN (R.M. N.° 341-2026-TR) y D.S. N.° 025-2026-TR. Ante aviso de SENAMHI aplica el Plan de Contingencia PLA-SST-002.</p></div></div>
+        <div class="cards">${PRINT?tabla(fen):grupos(fen)}</div></div>`:''}
+      ${PRINT?`<h3 class="pt-h">Matriz general</h3>${tabla(gen)}`:''}
+      ${PRINT?'':`<div class="gen">${grupos(gen)}</div>`}
+      <div class="vacio" hidden>No hay peligros con esos filtros.</div>`;
+    panels.appendChild(s);
+
+    const q=s.querySelector('input'), fa=s.querySelector('.fa'), fg=s.querySelector('.fg'), n=s.querySelector('.count .n'), clr=s.querySelector('.clr');
+    const cards=[...s.querySelectorAll('.card')];
+    const idx=cards.map((c,k)=>norm(c.textContent));
+    function aplicar(){
+      if(PRINT) return;
+      const t=norm(q.value).trim().split(/\s+/).filter(Boolean), a=fa.value, g=fg.value; let vis=0;
+      cards.forEach((c,k)=>{
+        const enFen=!!c.closest('[data-fen]');
+        let ok = t.every(w=>idx[k].includes(w));
+        if(a==='__FEN') ok = ok && enFen; else if(a) ok = ok && c.dataset.a===a;
+        if(g==='ALTO') ok = ok && (c.dataset.g==='IMPORTANTE'||c.dataset.g==='INTOLERABLE'); else if(g) ok = ok && c.dataset.g===g;
+        c.hidden=!ok; if(ok) vis++;
+      });
+      s.querySelectorAll('.grp').forEach(gp=>{const v=[...gp.querySelectorAll('.card')].filter(c=>!c.hidden).length; gp.hidden=!v; gp.querySelector('.area-h span').textContent=v;});
+      const fb=s.querySelector('[data-fen]'); if(fb) fb.hidden=![...fb.querySelectorAll('.card')].some(c=>!c.hidden);
+      s.querySelector('.vacio').hidden=vis>0;
+      const activo=t.length||a||g; clr.hidden=!activo;
+      n.textContent = activo ? `${vis} de ${cards.length} peligros` : `${cards.length} peligros (${fen.length} del Fenómeno El Niño)`;
+    }
+    if(PRINT) return;
+    [q,fa,fg].forEach(el=>el.addEventListener('input',aplicar));
+    clr.addEventListener('click',()=>{q.value='';fa.value='';fg.value='';aplicar();});
+    aplicar();
+  });
+
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('.tab'); if(!b) return;
+    tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+    panels.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.getAttribute('aria-controls'));
+    history.replaceState(null,'','#'+b.getAttribute('aria-controls'));
+    window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
+  });
+  if(location.hash){const b=document.getElementById('t-'+location.hash.slice(1)); if(b) b.click();}
+})();
+</script>
+</body>
+</html>
