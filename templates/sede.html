@@ -44,9 +44,9 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--crema);border-bottom:1
 .tab[aria-selected=true] small{color:#f0dccf}
 
 section.panel{padding:14px 0 6px}
-.ruc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
-.ruc-head h2{margin:0;font-size:18px}
-.ruc-head .sub{color:var(--gris);font-size:13px}
+.mat-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.mat-head h2{margin:0;font-size:18px}
+.mat-head .sub{color:var(--gris);font-size:13px}
 
 /* Resumen */
 .resumen{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
@@ -178,7 +178,6 @@ body.print .resumen-nota{display:none}
   </div>
 </header>
 
-<nav class="tabs" aria-label="Razones sociales con personal en la sede"><div class="row" id="tabs" role="tablist"></div></nav>
 
 <main class="wrap">
   <div id="panels"></div>
@@ -197,7 +196,7 @@ body.print .resumen-nota{display:none}
       <li><b>Nivel inicial</b>: con los controles que existen hoy.</li>
       <li><b>Nivel residual</b>: el esperado al aplicar los controles a implementar.</li>
       <li>Los controles se ordenan por jerarquía: 1 eliminación · 2 sustitución · 3 ingeniería · 4 señalización y controles administrativos · 5 EPP.</li>
-      <li>La matriz se elabora por razón social (RUC); aquí se muestran solo las razones sociales con personal en esta sede__AREAS_NOTA__.</li>
+      <li>Se muestran los peligros de los procesos y puestos de esta sede. Si una misma tarea tiene más de una evaluación, se muestra la de mayor nivel de riesgo.__AREAS_NOTA__</li>
     </ul>
     <p>Si ves un peligro que no figura aquí o un control que no se cumple, repórtalo a tu supervisor o al Comité / Supervisor de SST.</p>
   </div>
@@ -205,8 +204,7 @@ body.print .resumen-nota{display:none}
   <div class="box no-print">
     <h2>Descargas</h2>
     <div class="dl">
-      <a href="__PDF__" download>⬇ PDF de la sede</a>
-      <a class="sec" href="../descargas/__XLSX__" download>⬇ Excel completo</a>
+      <a href="__PDF__" download style="grid-column:1/-1">⬇ Descargar PDF de la sede</a>
     </div>
     <p style="margin:10px 0 0;font-size:12.5px;color:var(--gris)">Otras sedes: <a href="../">índice de sedes</a>.</p>
   </div>
@@ -226,7 +224,7 @@ body.print .resumen-nota{display:none}
   const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const params = new URLSearchParams(location.search);
   const PRINT = params.has('print');
-  const tabs = document.getElementById('tabs'), panels = document.getElementById('panels');
+  const panels = document.getElementById('panels');
 
   function nv(label, n, g){
     return `<span class="nv g-${g}"><i>${label}</i><b>${n}</b>${g}</span>`;
@@ -256,7 +254,7 @@ body.print .resumen-nota{display:none}
         </dl>
         <h4>Controles existentes</h4>${f.ce.length?'<ul class="ex">'+f.ce.map(c=>`<li>${esc(c[1])}</li>`).join('')+'</ul>':'<p class="calc">Sin controles registrados.</p>'}
         <h4>Controles a implementar (por jerarquía)</h4>${jer(f.ci)}
-        <div class="calc">Inicial: (${ii.join(' + ')}) × ${f.si} = ${f.ni} · Residual: (${rr.join(' + ')}) × ${f.sr} = ${f.nr} · Fila ${f.f} del Excel</div>
+        <div class="calc">Inicial: (${ii.join(' + ')}) × ${f.si} = ${f.ni} · Residual: (${rr.join(' + ')}) × ${f.sr} = ${f.nr}</div>
       </div>
     </details>`;
   }
@@ -272,22 +270,17 @@ body.print .resumen-nota{display:none}
     return `<table class="pt"><thead><tr><th>Área / puesto</th><th>Tarea</th><th>Peligro (código) / riesgo</th><th>Controles existentes</th><th>Inicial</th><th>Controles a implementar</th><th>Residual</th></tr></thead><tbody>`+
       filas.map(f=>`<tr><td><b>${esc(f.a)}</b><br>${esc(f.p)}</td><td>${esc(f.t)}</td><td><b>${esc(f.pe)}</b> (${esc(f.c)})<br>${esc(f.ev)} → ${esc(f.co)}${f.h?`<div class="ph">Hallazgo en la sede: ${esc(f.h)}</div>`:''}</td><td>${f.ce.map(c=>`<div>${esc(c[1])}</div>`).join('')||'—'}</td><td class="g-${f.gi} lv">${f.ni}<br>${f.gi}</td><td>${cx(f.ci)||'—'}</td><td class="g-${f.gr} lv">${f.nr}<br>${f.gr}</td></tr>`).join('')+'</tbody></table>';
   }
-  D.razones.forEach((R,i)=>{
+  [D].forEach((R,i)=>{
     const id='r'+i;
-    const b=document.createElement('button');
-    b.className='tab'; b.role='tab'; b.id='t-'+id; b.setAttribute('aria-controls',id); b.setAttribute('aria-selected',i===0);
-    b.innerHTML=`<b>${esc(R.corto)}</b><small>${R.trab} trabajador${R.trab===1?'':'es'} en la sede</small>`;
-    tabs.appendChild(b);
 
     const gen=R.filas.filter(f=>!f.fen), fen=R.filas.filter(f=>f.fen);
     const cnt=g=>R.filas.filter(f=>f.gi===g).length;
     const areas=[...new Set(gen.map(f=>f.a))];
     const intolFen=fen.filter(f=>f.gi==='INTOLERABLE').length;
     const s=document.createElement('section');
-    s.className='panel'; s.id=id; s.setAttribute('role','tabpanel'); s.setAttribute('aria-labelledby','t-'+id);
-    if(i>0 && !PRINT) s.hidden=true;
+    s.className='panel'; s.id=id; 
     s.innerHTML=`
-      <div class="ruc-head"><h2>${esc(R.razon)}</h2><span class="sub">RUC ${esc(R.ruc)} · ${R.trab} en la sede · ${R.filas.length} peligros</span></div>
+      <div class="mat-head"><h2>Matriz IPERC de la sede</h2><span class="sub">${R.trab} trabajadores · ${R.filas.length} peligros</span></div>
       <div class="resumen">${GR.map(g=>`<div class="kpi g-${g}"><b>${cnt(g)}</b><span>${g.slice(0,5)}.</span></div>`).join('')}</div>
       <p class="resumen-nota">Peligros por nivel de riesgo inicial.</p>
       <div class="tools">
@@ -331,14 +324,6 @@ body.print .resumen-nota{display:none}
     aplicar();
   });
 
-  tabs.addEventListener('click',e=>{
-    const b=e.target.closest('.tab'); if(!b) return;
-    tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
-    panels.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.getAttribute('aria-controls'));
-    history.replaceState(null,'','#'+b.getAttribute('aria-controls'));
-    window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
-  });
-  if(location.hash){const b=document.getElementById('t-'+location.hash.slice(1)); if(b) b.click();}
 })();
 </script>
 </body>

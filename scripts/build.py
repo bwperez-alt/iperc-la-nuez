@@ -8,9 +8,10 @@ Produce en docs/ (carpeta que publica GitHub Pages):
     index.html                       índice de sedes
     <sede>/index.html                página de la sede (la URL del QR)
     <sede>/IPERC_Sede_<Sede>.pdf     PDF de la sede (requiere playwright + Chrome)
-    descargas/R-SSOMA-P1-F1_Matriz_IPERC_Grupo_La_Nuez.xlsx
     reporte_build.txt                avisos de validación
 Las URL no dependen de la versión: el QR impreso sigue siendo válido.
+Las páginas y los PDF NO muestran razón social ni RUC: cada sede ve una sola matriz
+consolidada (si una tarea tiene evaluaciones distintas, se muestra la de mayor nivel).
 """
 from __future__ import annotations
 
@@ -82,34 +83,71 @@ def excluida(area: str, prefijos: list[str]) -> bool:
     return False
 
 
+def _orden_area(filas):
+    """Conserva el orden de las áreas tal como aparecen en el Excel."""
+    orden = {}
+    for f in filas:
+        orden.setdefault((f["fen"], f["a"]), len(orden))
+    return sorted(filas, key=lambda f: (f["fen"], orden[(f["fen"], f["a"])], f["_i"]))
+
+
+def consolidar(listas):
+    """Une las filas de las razones sociales de la sede SIN mostrar la razón social.
+    Filas iguales = misma área, puesto, tarea y código de peligro. Si las evaluaciones
+    difieren, se conserva la fila completa (índices, controles y residual) con mayor
+    nivel inicial y, a igualdad, mayor residual: criterio conservador."""
+    elegido, primero, n = {}, {}, 0
+    for filas in listas:
+        for f in filas:
+            k = (f["fen"], f["a"], f["p"], f["t"], f["c"])
+            f = dict(f, _i=n)
+            n += 1
+            primero.setdefault(k, f["_i"])
+            act = elegido.get(k)
+            if act is None or (f["ni"] or 0, f["nr"] or 0) > (act["ni"] or 0, act["nr"] or 0):
+                if act is not None and not f["h"]:
+                    f["h"] = act["h"]
+                elegido[k] = f
+            elif not act["h"] and f["h"]:
+                act["h"] = f["h"]
+    out = []
+    for k, f in elegido.items():
+        f = dict(f, _i=primero[k])
+        out.append(f)
+    out = _orden_area(out)
+    for f in out:
+        f.pop("_i", None)
+        f.pop("f", None)   # la fila del Excel depende de la hoja (razón social)
+    return out
+
+
 def pagina_sede(tpl, sede, hojas_por_nombre, todas_sedes, generado):
-    razones, hoja0 = [], None
+    listas, hoja0 = [], None
     for r in sede["razones"]:
         h = hojas_por_nombre[r["hoja"]]
         hoja0 = hoja0 or h
-        filas = [fila_json(f, sede["nombre"], todas_sedes) for f in h.filas
-                 if not excluida(f.area, sede.get("areas_excluidas", []))]
-        razones.append({"hoja": r["hoja"], "corto": CORTO.get(r["hoja"], h.razon_social.title()), "razon": h.razon_social,
-                        "ruc": h.ruc, "trab": r["trabajadores"], "filas": filas})
+        listas.append([fila_json(f, sede["nombre"], todas_sedes) for f in h.filas
+                       if not excluida(f.area, sede.get("areas_excluidas", []))])
+    filas = consolidar(listas)
+    trab = sum(r["trabajadores"] for r in sede["razones"])
     pdf = f"IPERC_Sede_{sede['nombre'].replace(' ', '_')}.pdf"
     nota = ""
     if sede.get("areas_excluidas"):
-        nota = " y los procesos que existen en ella (no aplican: " + ", ".join(a.lower() for a in sede["areas_excluidas"]) + ")"
-    data = json.dumps({"sede": sede["nombre"], "razones": razones}, ensure_ascii=False).replace("</", "<\\/")
+        nota = " No aplican en esta sede: " + ", ".join(a.lower() for a in sede["areas_excluidas"]) + "."
+    data = json.dumps({"sede": sede["nombre"], "trab": trab, "filas": filas}, ensure_ascii=False).replace("</", "<\\/")
     out = (tpl.replace("__SEDE__", html.escape(sede["nombre"]))
               .replace("__DIRECCION__", html.escape(sede["direccion"]))
               .replace("__CODIGO__", html.escape(hoja0.codigo_doc))
               .replace("__VERSION__", html.escape(hoja0.version))
               .replace("__FECHA__", html.escape(hoja0.fecha))
               .replace("__PDF__", pdf)
-              .replace("__XLSX__", XLSX_PUBLICO)
               .replace("__AREAS_NOTA__", html.escape(nota))
               .replace("__GENERADO__", generado)
               .replace("__DATA__", data))
     d = DOCS / sede["slug"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(out, encoding="utf-8")
-    return d / "index.html", d / pdf, sum(len(r["filas"]) for r in razones)
+    return d / "index.html", d / pdf, len(filas)
 
 
 def pagina_indice(cfg, hojas_por_nombre, generado):
@@ -117,13 +155,12 @@ def pagina_indice(cfg, hojas_por_nombre, generado):
     items = []
     for s in cfg["sedes"]:
         trab = sum(r["trabajadores"] for r in s["razones"])
-        rs = " · ".join(CORTO[r["hoja"]] for r in s["razones"])
         items.append(f'<a class="s" href="{s["slug"]}/"><b>{html.escape(s["nombre"])}</b>'
-                     f'<span>{html.escape(s["direccion"])}</span><small>{trab} trabajadores · {html.escape(rs)}</small></a>')
+                     f'<span>{html.escape(s["direccion"])}</span><small>{trab} trabajadores</small></a>')
     tpl = (RAIZ / "templates" / "indice.html").read_text(encoding="utf-8")
     out = (tpl.replace("__ITEMS__", "\n".join(items)).replace("__VERSION__", h0.version)
               .replace("__FECHA__", h0.fecha).replace("__CODIGO__", h0.codigo_doc)
-              .replace("__XLSX__", XLSX_PUBLICO).replace("__GENERADO__", generado))
+              .replace("__GENERADO__", generado))
     (DOCS / "index.html").write_text(out, encoding="utf-8")
 
 
@@ -182,9 +219,9 @@ def main():
     tpl = (RAIZ / "templates" / "sede.html").read_text(encoding="utf-8")
     todas = [s["nombre"] for s in cfg["sedes"]]
     (DOCS / "assets").mkdir(parents=True, exist_ok=True)
-    (DOCS / "descargas").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(RAIZ / "assets" / "logo-la-nuez.png", DOCS / "assets" / "logo-la-nuez.png")
-    shutil.copyfile(a.excel, DOCS / "descargas" / XLSX_PUBLICO)
+    # El Excel original (con razones sociales y RUC) NO se publica en el sitio
+    shutil.rmtree(DOCS / "descargas", ignore_errors=True)
     (DOCS / ".nojekyll").write_text("")
 
     pares = []
